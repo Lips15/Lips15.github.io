@@ -15,8 +15,10 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F1F2F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14161C" media="(prefers-color-scheme: dark)">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213D'/%3E%3Ccircle cx='22' cy='10' r='4' fill='%232F5BEA'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318191F'/%3E%3Crect x='6' y='10' width='20' height='4' fill='%23767B88'/%3E%3Crect x='6' y='18' width='4' height='4' fill='%238E92FF'/%3E%3C/svg%3E">
 
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3K1DSZ0SCP"></script>
@@ -29,243 +31,298 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 
   <style>
+    /*
+      Design notes
+      The page treats Lips's best result as a chart: the hero shows the hours
+      the monthly reports used to take next to what they take now, drawn to scale.
+      That chart is the one loud thing. Everything else is quiet: a grotesque
+      for structure, a book serif for reading, one indigo for "after AI".
+    */
     :root {
-      --ink: #14213D;
-      --paper: #F7F8FA;
-      --muted: #5B6270;
-      --accent: #2F5BEA;
-      --rule: #E1E4EA;
-      --tint: #EAEFFE;
+      --paper: #F1F2F4;
+      --sheet: #FFFFFF;
+      --ink: #18191F;
+      --muted: #5E6371;
+      --rule: #D8DBE1;
+      --before: #8A8F9C;      /* time spent by hand */
+      --after: #3B3FD6;       /* time spent with the AI workflow; also links */
+      --after-soft: #E3E4FB;
+      --live: #1E9E6A;
 
-      --serif: "Fraunces", Georgia, "Times New Roman", serif;
-      --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+      --text: "Literata", Georgia, "Times New Roman", serif;
 
       --gutter: 16px;
-      --max: 1080px;
+      --max: 1140px;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --ink: #E7EBF3;
-        --paper: #0F1626;
-        --muted: #9BA4B6;
-        --accent: #8EA6FF;
-        --rule: #243049;
-        --tint: #18223A;
+        --paper: #14161C;
+        --sheet: #1C1F27;
+        --ink: #E9EAEE;
+        --muted: #A0A5B2;
+        --rule: #2E323D;
+        --before: #6E7380;
+        --after: #8E92FF;
+        --after-soft: #262A4A;
+        --live: #3CC48B;
       }
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: var(--sans);
+      font-family: var(--text);
       font-size: 1.0625rem;
-      line-height: 1.6;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      font-variant-numeric: lining-nums;
     }
     img { max-width: 100%; display: block; }
-    a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+    a { color: var(--after); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
     a:hover { text-decoration-thickness: 2px; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    :focus-visible { outline: 2px solid var(--after); outline-offset: 3px; border-radius: 2px; }
+    h1, h2, h3, h4, h5 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; }
 
     .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-
-    .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; z-index: 10; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; z-index: 10; font-family: var(--display); }
     .skip:focus { left: 8px; }
+
+    /* Small sans for UI, meta and captions */
+    .ui, .nav, .btn, .status, figcaption, .axis, .meta, .facts, .results span, .job-when, .dates, .note, footer, .sched {
+      font-family: var(--display);
+      font-variation-settings: "opsz" 14;
+    }
 
     /* ---------- Header ---------- */
     .site-head {
       position: sticky; top: 0; z-index: 5;
-      background: color-mix(in srgb, var(--paper) 88%, transparent);
-      backdrop-filter: saturate(1.4) blur(10px);
-      -webkit-backdrop-filter: saturate(1.4) blur(10px);
-      border-bottom: 1px solid var(--rule);
+      background: color-mix(in srgb, var(--paper) 90%, transparent);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     }
     .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
-    .brand { font-family: var(--serif); font-variation-settings: "SOFT" 60, "opsz" 24; font-weight: 600; font-size: 1.25rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
-    .nav { display: flex; gap: 20px; font-size: 0.9375rem; }
+    .brand { font-family: var(--display); font-weight: 700; font-size: 1.125rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+    .nav { display: flex; gap: 22px; font-size: 0.9375rem; }
     .nav a { color: var(--muted); text-decoration: none; padding: 8px 0; }
     .nav a:hover { color: var(--ink); }
 
     /* ---------- Hero ---------- */
-    .hero { padding: 48px 0 56px; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
-    .photo img {
-      width: 88px; height: 88px; object-fit: cover; border-radius: 50%;
-      margin-bottom: 24px; background: var(--rule);
-    }
+    .hero { padding: 36px 0 56px; }
+    .hero-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: end; }
+    .photo img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; background: var(--rule); }
     .hero h1 {
-      font-family: var(--serif);
-      font-weight: 420;
-      font-variation-settings: "SOFT" 100, "opsz" 144;
-      font-size: clamp(2.5rem, 8vw, 4.75rem);
-      line-height: 1.02;
-      letter-spacing: -0.025em;
-      margin: 0 0 28px;
-      max-width: 15ch;
+      font-weight: 700;
+      font-variation-settings: "opsz" 96, "wdth" 84;
+      font-size: clamp(2.75rem, 12vw, 6.25rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      max-width: 14ch;
       text-wrap: balance;
     }
-    .lead { font-size: clamp(1.125rem, 2.4vw, 1.3125rem); line-height: 1.55; max-width: 38em; margin: 0 0 32px; color: var(--ink); }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 48px; }
+
+    /* The chart: the memorable thing */
+    .clock {
+      margin: 44px 0 0;
+      background: var(--sheet);
+      border-radius: 4px;
+      padding: 20px 16px 18px;
+    }
+    .clock figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 0.9375rem; color: var(--muted); margin-bottom: 18px; }
+    .clock figcaption strong { color: var(--ink); font-weight: 600; }
+    .axis { position: relative; height: 22px; margin-bottom: 6px; font-size: 0.8125rem; color: var(--muted); }
+    .axis span { position: absolute; top: 0; transform: translateX(-100%); padding-right: 6px; white-space: nowrap; }
+    .grid-lines { position: absolute; inset: 0; pointer-events: none; }
+    .grid-lines i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+    .bars { position: relative; display: grid; gap: 14px; }
+    .bar-row { position: relative; }
+    .bar-row dt { font-size: 0.9375rem; font-weight: 600; margin-bottom: 6px; font-family: var(--display); }
+    .bar-row dd { margin: 0; display: flex; align-items: center; gap: 10px; }
+    .bar { height: 34px; border-radius: 2px; flex: none; }
+    .bar-before {
+      width: 100%;
+      background: repeating-linear-gradient(135deg, var(--before) 0 2px, transparent 2px 7px);
+      box-shadow: inset 0 0 0 1.5px var(--before);
+    }
+    .bar-after { width: max(2.083%, 6px); background: var(--after); }
+    .bar-val { font-family: var(--display); font-weight: 700; font-variation-settings: "opsz" 48; font-size: 1.5rem; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+    .bar-row.is-before .bar-val { position: absolute; right: 10px; bottom: 7px; background: var(--sheet); padding: 2px 8px; border-radius: 2px; font-size: 1.125rem; }
+
+    .hero-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 36px; }
+    .lead { margin: 0; max-width: 36em; font-size: 1.125rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
 
     .btn {
       display: inline-flex; align-items: center; gap: 10px;
       background: var(--ink); color: var(--paper);
-      font-weight: 500; text-decoration: none;
-      padding: 13px 20px; border-radius: 999px; min-height: 48px;
+      font-weight: 600; font-size: 1rem; text-decoration: none;
+      padding: 12px 20px; border-radius: 4px; min-height: 48px;
     }
-    .btn:hover { background: var(--accent); color: var(--paper); text-decoration: none; }
+    .btn:hover { background: var(--after); color: #fff; }
     .btn svg { width: 18px; height: 18px; flex: none; }
-    .status { color: var(--muted); font-size: 0.9375rem; display: inline-flex; align-items: center; gap: 8px; }
-    .status::before { content: ""; margin-left: 4px; width: 8px; height: 8px; border-radius: 50%; background: #1FA971; box-shadow: 0 0 0 4px color-mix(in srgb, #1FA971 22%, transparent); }
+    .status { color: var(--muted); font-size: 0.9375rem; display: inline-flex; align-items: center; gap: 10px; }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px color-mix(in srgb, var(--live) 22%, transparent); }
 
-    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; margin: 0; padding-top: 28px; border-top: 1px solid var(--rule); }
-    .facts dt { color: var(--muted); font-size: 0.875rem; margin-bottom: 2px; }
-    .facts dd { margin: 0; font-weight: 500; }
+    .facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; align-content: start; font-size: 0.9375rem; }
+    .facts dt { color: var(--muted); }
+    .facts dd { margin: 0; font-weight: 600; }
 
     /* ---------- Sections ---------- */
-    section { padding: 64px 0; border-top: 1px solid var(--rule); }
-    .section-head { margin-bottom: 36px; max-width: 40em; }
-    h2 {
-      font-family: var(--serif);
-      font-weight: 450;
-      font-variation-settings: "SOFT" 80, "opsz" 72;
-      font-size: clamp(1.875rem, 5vw, 2.75rem);
-      line-height: 1.1; letter-spacing: -0.015em;
-      margin: 0 0 12px;
+    section { padding: 64px 0; }
+    section + section, .hero + section { border-top: 1px solid var(--rule); }
+    .sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .sec-head h2 {
+      font-weight: 700;
+      font-variation-settings: "opsz" 72, "wdth" 82;
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1; letter-spacing: -0.02em;
     }
-    .section-head p { color: var(--muted); margin: 0; }
+    .sec-head p { color: var(--muted); margin: 12px 0 0; font-size: 1rem; max-width: 30em; }
 
     /* ---------- Skills ---------- */
-    .skills { display: grid; grid-template-columns: 1fr; gap: 36px; }
-    .skill-group h3 { font-size: 1.0625rem; font-weight: 600; margin: 0 0 6px; }
-    .skill-group > p { color: var(--muted); font-size: 0.9375rem; margin: 0 0 14px; }
-    .skill-group ul { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--accent); }
-    .skill-group li { padding: 6px 0 6px 16px; }
-    .tools { margin-top: 40px; padding-top: 24px; border-top: 1px dashed var(--rule); }
-    .tools h3 { font-size: 1.0625rem; font-weight: 600; margin: 0 0 12px; }
-    .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-    .chips li { background: var(--tint); border-radius: 6px; padding: 5px 11px; font-size: 0.9375rem; }
+    .skills { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .skill-group h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
+    .skill-group > p { color: var(--muted); font-size: 0.9375rem; margin: 4px 0 12px; line-height: 1.55; }
+    .skill-group ul { list-style: none; margin: 0; padding: 0; }
+    .skill-group li { padding: 7px 0; border-top: 1px solid var(--rule); font-size: 1rem; line-height: 1.5; }
+    .tools { margin: 36px 0 0; font-size: 1rem; }
+    .tools h3 { display: inline; font-size: 1rem; margin-right: 8px; }
+    .tools p { display: inline; margin: 0; color: var(--muted); }
 
     /* ---------- Case studies ---------- */
-    .case { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 40px 0; border-top: 1px solid var(--rule); }
-    .case:first-of-type { border-top: 0; padding-top: 0; }
+    .case + .case { margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--rule); }
     .case h3 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-variation-settings: "SOFT" 60, "opsz" 48;
-      font-size: clamp(1.5rem, 3.6vw, 1.875rem);
-      line-height: 1.18; letter-spacing: -0.01em;
-      margin: 0 0 16px;
-      text-wrap: balance;
+      font-weight: 650;
+      font-variation-settings: "opsz" 48, "wdth" 90;
+      font-size: clamp(1.625rem, 4.4vw, 2.25rem);
+      line-height: 1.08; letter-spacing: -0.02em;
+      max-width: 20ch; text-wrap: balance;
+      margin-bottom: 18px;
     }
-    .meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 0.9375rem; }
+    .meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin: 0 0 32px; font-size: 0.9375rem; line-height: 1.4; }
     .meta dt { color: var(--muted); }
     .meta dd { margin: 0; }
-    .case-body h4 { font-size: 0.9375rem; font-weight: 600; margin: 0 0 4px; color: var(--muted); }
-    .case-body p { margin: 0 0 20px; max-width: 38em; }
-    .results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
+    .case-body h4 { font-size: 1.0625rem; margin: 28px 0 6px; }
+    .case-body h4:first-child { margin-top: 0; }
+    .case-body p { margin: 0 0 14px; max-width: 38em; }
+    .points { margin: 0 0 14px; padding-left: 1.1em; max-width: 38em; }
+    .points li { margin: 0 0 8px; padding-left: 4px; }
+    .points li::marker { color: var(--muted); }
+
+    .results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 4px 0 0; padding: 0; list-style: none; }
     .results li { border-top: 2px solid var(--ink); padding-top: 10px; }
     .results strong {
-      display: block;
-      font-family: var(--serif);
-      font-weight: 500;
-      font-variation-settings: "SOFT" 100, "opsz" 72;
-      font-size: clamp(1.375rem, 5.2vw, 2rem); line-height: 1.1; letter-spacing: -0.02em;
-      font-variant-numeric: lining-nums;
+      display: block; font-family: var(--display);
+      font-weight: 700; font-variation-settings: "opsz" 72, "wdth" 80;
+      font-size: clamp(1.5rem, 6vw, 2.5rem); line-height: 1; letter-spacing: -0.03em;
       white-space: nowrap;
     }
-    .results span { display: block; color: var(--muted); font-size: 0.875rem; line-height: 1.4; margin-top: 4px; }
-    .shots { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 8px 0 12px; }
-    .shot { display: block; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #fff; }
+    .results span { display: block; color: var(--muted); font-size: 0.875rem; line-height: 1.4; margin-top: 6px; }
+
+    .shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 8px 0 12px; }
+    .shot { display: block; border-radius: 4px; overflow: hidden; background: #fff; outline: 1px solid var(--rule); outline-offset: -1px; }
+    .shot:hover { outline-color: var(--after); outline-width: 2px; }
     .shot img { width: 100%; height: auto; }
-    .shot:hover { border-color: var(--accent); }
-    .case-body .shot-note { color: var(--muted); font-size: 0.9375rem; }
-    .case-body .points { margin: 0 0 20px; padding-left: 1.1em; max-width: 38em; }
-    .case-body .points li { margin: 0 0 6px; padding-left: 4px; }
-    .case-body .points li::marker { color: var(--accent); }
-    .case-body .play { margin: 16px 0 0; }
-    .flow { border: 1px solid var(--rule); border-radius: 12px; padding: 16px; margin: 8px 0 24px; display: grid; gap: 16px; background: color-mix(in srgb, var(--tint) 50%, transparent); }
-    .flow h5 { font-size: 0.8125rem; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
-    .flow ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; }
-    .flow li:not(.arr) { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 6px 10px; font-size: 0.875rem; line-height: 1.3; max-width: 100%; }
-    .flow li b { display: block; font-weight: 600; }
-    .flow li span { color: var(--muted); font-size: 0.8125rem; }
-    .flow .arr { color: var(--accent); font-weight: 600; }
-    .results + .shot-note { margin-top: 24px; }
-    @media (min-width: 600px) { .shots { grid-template-columns: 1fr 1fr; align-items: start; } }
+    .note { color: var(--muted); font-size: 0.9375rem; line-height: 1.55; max-width: 40em; }
+    .case-body .note { margin-top: 16px; }
+    .case-body .play { margin: 18px 0 0; }
+
+    /* Trading desk schedule: a real sequence, so it reads as one */
+    .sched { list-style: none; margin: 12px 0 24px; padding: 0; border-left: 2px solid var(--rule); }
+    .sched > li { position: relative; padding: 0 0 18px 20px; }
+    .sched > li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 2px var(--muted); }
+    .sched > li:last-child { padding-bottom: 0; }
+    .sched > li:last-child::before { background: var(--after); box-shadow: none; }
+    .sched h5 { font-size: 0.9375rem; color: var(--muted); font-weight: 500; margin-bottom: 6px; }
+    .sched ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .sched ol li { background: var(--sheet); border-radius: 3px; padding: 6px 10px; font-size: 0.875rem; line-height: 1.3; max-width: 100%; }
+    .sched ol li b { font-weight: 650; margin-right: 6px; }
+    .sched ol li span { color: var(--muted); }
+    .sched ol li.me { background: var(--after); color: #fff; }
+    .sched ol li.me span { color: color-mix(in srgb, #fff 80%, transparent); }
 
     /* ---------- Experience ---------- */
-    .job { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 36px 0; border-top: 1px solid var(--rule); }
-    .job:first-of-type { border-top: 0; padding-top: 0; }
-    .job-org { font-weight: 600; font-size: 1.0625rem; margin: 0; }
+    .jobs { list-style: none; margin: 0; padding: 0; }
+    .job { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 28px 0; border-top: 1px solid var(--rule); }
+    .job:first-child { border-top: 0; padding-top: 0; }
+    .job-org { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; margin: 0; line-height: 1.2; }
     .job-when { color: var(--muted); font-size: 0.9375rem; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
-    .job-about { color: var(--muted); font-size: 0.9375rem; margin: 6px 0 0; }
-    .role + .role { margin-top: 28px; }
-    .role h3 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-variation-settings: "SOFT" 60, "opsz" 36;
-      font-size: clamp(1.25rem, 3vw, 1.5rem);
-      line-height: 1.2; letter-spacing: -0.01em;
-      margin: 0 0 2px;
-    }
-    .role .dates { color: var(--muted); font-size: 0.9375rem; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
-    .role ul { margin: 0; padding-left: 1.1em; max-width: 38em; }
-    .role h3 + ul { margin-top: 12px; }
+    .job-about { color: var(--muted); font-size: 0.9375rem; margin: 4px 0 0; line-height: 1.5; }
+    .role + .role { margin-top: 24px; }
+    .role h3 { font-size: 1.0625rem; font-weight: 650; }
+    .dates { color: var(--muted); font-size: 0.875rem; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+    .role ul { list-style: disc; margin: 10px 0 0; padding-left: 1.1em; max-width: 38em; }
     .role li { margin: 0 0 6px; padding-left: 4px; }
-    .role li::marker { color: var(--accent); }
+    .role li::marker { color: var(--muted); }
 
     /* ---------- Contact ---------- */
-    .contact { padding: 80px 0 96px; }
-    .contact h2 { font-size: clamp(2rem, 6.4vw, 3.5rem); max-width: 16ch; margin-bottom: 20px; text-wrap: balance; }
-    .contact p { color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+    .contact { padding: 80px 0 96px; background: var(--ink); color: var(--paper); border-top: 0 !important; }
+    .contact h2 {
+      font-weight: 700; font-variation-settings: "opsz" 96, "wdth" 84;
+      font-size: clamp(2.5rem, 9vw, 5rem); line-height: 0.95; letter-spacing: -0.02em;
+      max-width: 13ch; text-wrap: balance; margin-bottom: 24px;
+    }
+    .contact p { max-width: 32em; margin: 0 0 28px; color: color-mix(in srgb, var(--paper) 78%, transparent); }
+    .contact .btn { background: var(--paper); color: var(--ink); }
+    .contact .btn:hover { background: var(--after); color: #fff; }
+    .contact :focus-visible { outline-color: var(--paper); }
 
-    footer { border-top: 1px solid var(--rule); padding: 24px 0 32px; color: var(--muted); font-size: 0.875rem; }
+    footer { padding: 22px 0 30px; color: var(--muted); font-size: 0.875rem; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
-    /* ---------- Load moment (hero only) ---------- */
+    /* ---------- One load moment: the 30-minute bar shrinks from the 3-day width ---------- */
     @media (prefers-reduced-motion: no-preference) {
-      .photo, .hero h1, .hero .lead, .hero-actions, .facts { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; }
-      .hero h1 { animation-delay: 40ms; }
-      .hero .lead { animation-delay: 110ms; }
-      .hero-actions { animation-delay: 170ms; }
-      .facts { animation-delay: 230ms; }
-      @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+      .js .bar-after { animation: shrink 1300ms cubic-bezier(.65,0,.2,1) 450ms both; }
+      .js .bar-row.is-after .bar-val { animation: show 400ms ease-out 1650ms both; }
+      @keyframes shrink { from { width: 100%; } }
+      @keyframes show { from { opacity: 0; transform: translateX(-6px); } }
     }
 
     /* ---------- Larger screens ---------- */
-    @media (min-width: 720px) {
+    @media (min-width: 640px) {
+      .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .shots { grid-template-columns: 1fr 1fr; align-items: start; }
+      .clock { padding: 24px 24px 22px; }
+    }
+    @media (min-width: 760px) {
       :root { --gutter: 32px; }
-      .hero { padding: 88px 0 80px; }
-      .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .hero { padding: 56px 0 72px; }
       section { padding: 96px 0; }
       .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+      .bars { grid-template-columns: minmax(0, 1fr); }
+      .bar-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: center; gap: 16px; }
+      .bar-row dt { margin: 0; }
+      .axis { margin-left: 186px; }
+      .grid-lines { left: 186px; }
+      .hero-body { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; }
+      .facts { grid-template-columns: minmax(0, 1fr); padding-top: 4px; }
+      .job { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; }
     }
-    @media (min-width: 900px) {
-      .hero-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: start; }
-      .hero-text { grid-column: 1; grid-row: 1; }
-      .photo { grid-column: 2; grid-row: 1; }
-      .photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 16px; margin: 8px 0 0; }
-      .case { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding: 56px 0; }
-      .case-side { position: sticky; top: 88px; align-self: start; }
-      .job { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; padding: 44px 0; }
+    @media (min-width: 980px) {
+      .hero-top { grid-template-columns: minmax(0, 1fr) 220px; gap: 48px; }
+      .photo { order: 2; }
+      .photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 4px; }
+      .sec { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 48px; }
+      .sec-head { position: sticky; top: 88px; align-self: start; }
     }
     @media (max-width: 380px) {
-      .nav { gap: 12px; font-size: 0.875rem; }
+      .nav { gap: 14px; font-size: 0.875rem; }
     }
 
     @media print {
       .site-head, .skip { display: none; }
       section { padding: 32px 0; }
+      .contact { background: none; color: var(--ink); }
     }
   </style>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -283,16 +340,42 @@
   </header>
 
   <main id="main">
-    <!-- ================= HERO / INTRO ================= -->
+    <!-- ================= HERO ================= -->
     <div class="hero" id="top">
       <div class="wrap">
-        <div class="hero-grid">
+        <div class="hero-top">
           <picture class="photo">
-            <source media="(min-width: 900px)" srcset="assets/lips-portrait.jpg">
+            <source media="(min-width: 980px)" srcset="assets/lips-portrait.jpg">
             <img src="assets/lips-avatar.jpg" alt="Portrait of Lips" width="240" height="240">
           </picture>
-          <div class="hero-text">
-            <h1>Performance marketing, made faster with generative&nbsp;AI.</h1>
+          <h1>Performance marketing, made faster with generative&nbsp;AI.</h1>
+        </div>
+
+        <figure class="clock" aria-labelledby="clock-cap">
+          <figcaption id="clock-cap">
+            <span><strong>Time to produce the two monthly reports</strong> at TWO L, drawn to scale</span>
+            <span aria-hidden="true">One working day = 8 hours</span>
+          </figcaption>
+          <div class="axis" aria-hidden="true">
+            <span style="left:33.333%">Day 1</span>
+            <span style="left:66.667%">Day 2</span>
+            <span style="left:100%">Day 3</span>
+          </div>
+          <dl class="bars">
+            <div class="grid-lines" aria-hidden="true"><i style="left:33.333%"></i><i style="left:66.667%"></i></div>
+            <div class="bar-row is-before">
+              <dt>By hand</dt>
+              <dd><div class="bar bar-before"></div><span class="bar-val">3 days</span></dd>
+            </div>
+            <div class="bar-row is-after">
+              <dt>With my AI workflow</dt>
+              <dd><div class="bar bar-after"></div><span class="bar-val">30 min</span></dd>
+            </div>
+          </dl>
+        </figure>
+
+        <div class="hero-body">
+          <div>
             <p class="lead">
               I'm Lips, a digital marketer based in Kuala Lumpur. Since starting my career in 2016 I've worked across fashion and pharmacy retail, online marketplaces, automotive and agency settings, most recently as Online Marketing Assistant Manager at TWO L and before that five years at Mudah.my. I use generative AI tools like ChatGPT and Claude to analyse data, draft reports and write ad copy faster. I'm looking for a remote role with a global team.
             </p>
@@ -304,369 +387,348 @@
               <span class="status">Open to remote roles</span>
             </div>
           </div>
+          <dl class="facts">
+            <div><dt>Focus</dt><dd>Digital marketing &amp; AIGC</dd></div>
+            <div><dt>Working since</dt><dd>2016</dd></div>
+            <div><dt>Based in</dt><dd>Kuala Lumpur, GMT+8</dd></div>
+            <div><dt>Languages</dt><dd>English, Malay, Mandarin, Cantonese</dd></div>
+          </dl>
         </div>
-
-        <dl class="facts">
-          <div><dt>Focus</dt><dd>Digital marketing &amp; AIGC</dd></div>
-          <div><dt>Working since</dt><dd>2016</dd></div>
-          <div><dt>Based in</dt><dd>Kuala Lumpur, GMT+8</dd></div>
-          <div><dt>Languages</dt><dd>English, Malay, Mandarin, Cantonese</dd></div>
-        </dl>
       </div>
     </div>
 
     <!-- ================= SKILLS ================= -->
     <section id="skills" aria-labelledby="skills-title">
-      <div class="wrap">
-        <div class="section-head">
+      <div class="wrap sec">
+        <div class="sec-head">
           <h2 id="skills-title">Skills</h2>
           <p>Running campaigns, measuring them properly, and using AI to move faster.</p>
         </div>
-
-        <div class="skills">
-          <div class="skill-group">
-            <h3>Performance marketing</h3>
-            <p>Planning and running paid campaigns against business goals.</p>
-            <ul>
-              <li>Meta Ads and Google Ads campaigns</li>
-              <li>Targeting, audience and creative testing</li>
-              <li>Budget planning, forecasting and pacing</li>
-              <li>Lead generation and store-visit campaigns</li>
-              <li>Social media content planning</li>
-            </ul>
+        <div>
+          <div class="skills">
+            <div class="skill-group">
+              <h3>Performance marketing</h3>
+              <p>Planning and running paid campaigns against business goals.</p>
+              <ul>
+                <li>Meta Ads and Google Ads campaigns</li>
+                <li>Targeting, audience and creative testing</li>
+                <li>Budget planning, forecasting and pacing</li>
+                <li>Lead generation and store-visit campaigns</li>
+                <li>Social media content planning</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Analytics and operations</h3>
+              <p>Making sure results are tracked correctly and acted on.</p>
+              <ul>
+                <li>GA4 and GTM measurement setup</li>
+                <li>Matching ad results to store and sales data</li>
+                <li>Looker Studio dashboards and revenue reporting</li>
+                <li>Direct and programmatic ad operations</li>
+                <li>Sales operations and client proposals</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>AIGC</h3>
+              <p>Using generative AI to work faster, with every number checked.</p>
+              <ul>
+                <li>Data analysis and report drafting with ChatGPT and Claude</li>
+                <li>Automated monthly social media and ads reports</li>
+                <li>Ad copy variations and keyword ideas</li>
+                <li>Ad creative and social post templates</li>
+                <li>Prompt writing</li>
+              </ul>
+            </div>
           </div>
-
-          <div class="skill-group">
-            <h3>Analytics and operations</h3>
-            <p>Making sure results are tracked correctly and acted on.</p>
-            <ul>
-              <li>GA4 and GTM measurement setup</li>
-              <li>Matching ad results to store and sales data</li>
-              <li>Looker Studio dashboards and revenue reporting</li>
-              <li>Direct and programmatic ad operations</li>
-              <li>Sales operations and client proposals</li>
-            </ul>
+          <div class="tools">
+            <h3>Tools</h3>
+            <p>Meta Ads, Google Ads, Google Analytics 4, Google Tag Manager, Looker Studio, Salesforce, Braze, Lotame DMP, Google Ad Manager, ChatGPT, Claude</p>
           </div>
-
-          <div class="skill-group">
-            <h3>AIGC</h3>
-            <p>Using generative AI to work faster, with every number checked.</p>
-            <ul>
-              <li>Data analysis and report drafting with ChatGPT and Claude</li>
-              <li>Automated monthly social media and ads reports</li>
-              <li>Ad copy variations and keyword ideas</li>
-              <li>Ad creative and social post templates</li>
-              <li>Prompt writing</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tools">
-          <h3>Tools</h3>
-          <ul class="chips">
-            <li>Meta Ads</li>
-            <li>Google Ads</li>
-            <li>Google Analytics 4</li>
-            <li>Google Tag Manager</li>
-            <li>Looker Studio</li>
-            <li>Salesforce</li>
-            <li>Braze</li>
-            <li>Lotame DMP</li>
-            <li>Google Ad Manager</li>
-            <li>ChatGPT</li>
-            <li>Claude</li>
-          </ul>
         </div>
       </div>
     </section>
 
     <!-- ================= CASE STUDIES ================= -->
     <section id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="section-head">
+      <div class="wrap sec">
+        <div class="sec-head">
           <h2 id="work-title">Selected work</h2>
           <p>Two reporting projects that use AI to turn monthly work into a repeatable process. Reports are written in Chinese for the business owner. Real spend figures are left out, and the report generator is shown with sample data.</p>
         </div>
-
-        <!-- Case study 1 -->
-        <article class="case">
-          <div class="case-side">
+        <div>
+          <article class="case">
             <h3>Monthly reporting cut from three days to 30 minutes with AI</h3>
             <dl class="meta">
-              <dt>Industry</dt><dd>Fashion retail</dd>
-              <dt>My role</dt><dd>Built and run the reporting workflow</dd>
-              <dt>Data</dt><dd>Meta Business Suite, Meta Ads Manager, Xiaohongshu</dd>
-              <dt>Readers</dt><dd>Business owner and management</dd>
+              <div><dt>Industry</dt><dd>Fashion retail</dd></div>
+              <div><dt>My role</dt><dd>Built and run the reporting workflow</dd></div>
+              <div><dt>Data</dt><dd>Meta Business Suite, Meta Ads Manager, Xiaohongshu</dd></div>
+              <div><dt>Readers</dt><dd>Business owner and management</dd></div>
             </dl>
-          </div>
-          <div class="case-body">
-            <h4>Challenge</h4>
-            <p>Every month management needs two reports: organic social media across Facebook, Instagram and Xiaohongshu, and Meta paid ads. Each one meant pulling numbers from several dashboards, comparing them with earlier months and explaining what changed in plain language. Done by hand, the two reports took about three days every month.</p>
-            <h4>What I did</h4>
-            <p>Built a reporting workflow with Claude so both reports come out in the same structure, with the same definitions, every month. The social media report separates organic from paid by subtracting ad-driven views, compares the last four months, picks the best and worst post on each platform with a reason, and ends with next month's to-do list. The ads report splits spend by purpose, tracks cost per result against the previous three months, explains what changed and lists the decisions the owner needs to make.</p>
-            <p>Because every month is laid out the same way, patterns show up that are easy to miss. From June to September, sales ads using an image with the price brought in enquiries far more cheaply than video, so sales ads moved back to images and video was kept for follower growth.</p>
-            <h4>Results</h4>
-            <ul class="results">
-              <li><strong>30 min</strong><span>for both monthly reports, down from 3 days</span></li>
-              <li><strong>2.8×</strong><span>cheaper enquiries from image ads than video</span></li>
-              <li><strong>8–10×</strong><span>organic reach for question posts vs a typical post</span></li>
-            </ul>
-          </div>
-        </article>
+            <div class="case-body">
+              <h4>Challenge</h4>
+              <p>Every month management needs two reports: organic social media across Facebook, Instagram and Xiaohongshu, and Meta paid ads. Each one meant pulling numbers from several dashboards, comparing them with earlier months and explaining what changed in plain language. Done by hand, the two reports took about three days every month.</p>
+              <h4>What I did</h4>
+              <p>Built a reporting workflow with Claude so both reports come out in the same structure, with the same definitions, every month. The social media report separates organic from paid by subtracting ad-driven views, compares the last four months, picks the best and worst post on each platform with a reason, and ends with next month's to-do list. The ads report splits spend by purpose, tracks cost per result against the previous three months, explains what changed and lists the decisions the owner needs to make.</p>
+              <p>Because every month is laid out the same way, patterns show up that are easy to miss. From June to September, sales ads using an image with the price brought in enquiries far more cheaply than video, so sales ads moved back to images and video was kept for follower growth.</p>
+              <h4>Results</h4>
+              <ul class="results">
+                <li><strong>30 min</strong><span>for both monthly reports, down from 3 days</span></li>
+                <li><strong>2.8×</strong><span>cheaper enquiries from image ads than video</span></li>
+                <li><strong>8–10×</strong><span>organic reach for question posts vs a typical post</span></li>
+              </ul>
+            </div>
+          </article>
 
-        <!-- Case study 2 -->
-        <article class="case">
-          <div class="case-side">
+          <article class="case">
             <h3>Meta Ads report generator: one export in, a full analysis out</h3>
             <dl class="meta">
-              <dt>Type</dt><dd>Reusable reporting tool</dd>
-              <dt>My role</dt><dd>Designed the report logic, built with Claude</dd>
-              <dt>Input</dt><dd>Meta Ads Manager CSV export</dd>
-              <dt>Output</dt><dd>Interactive HTML report</dd>
+              <div><dt>Type</dt><dd>Reusable reporting tool</dd></div>
+              <div><dt>My role</dt><dd>Designed the report logic, built with Claude</dd></div>
+              <div><dt>Input</dt><dd>Meta Ads Manager CSV export</dd></div>
+              <div><dt>Output</dt><dd>Interactive HTML report</dd></div>
             </dl>
-          </div>
-          <div class="case-body">
-            <h4>Challenge</h4>
-            <p>Ads reports often stop at totals. Campaigns with different goals get judged on the same cost, a few small ads distort the rankings, and creative fatigue is noticed only after the budget is spent.</p>
-            <h4>What I did</h4>
-            <p>Built a generator that turns one Ads Manager export into a six-part report: summary, spend share, daily trends, cost per result, best and worst ads, and next month's actions. It works out costs separately for purchases, conversations and leads, compares each ad only with ads chasing the same result, and leaves out ads too small to judge. Recommendations follow set rules: pause ads that spent without results, replace ads costing more than twice the average, refresh creative when cost per result climbs while click-through falls, and raise budgets on winners by about 20% every three to four days so they don't restart Meta's learning phase.</p>
-            <h4>Sample output</h4>
-            <div class="shots">
-              <a class="shot" href="samples/meta-ads-report-sample.html" target="_blank" rel="noopener">
-                <img src="assets/report-summary.jpg" alt="Report summary: total spend, purchase value, ROAS, and cost per purchase, conversation and lead, each compared between the first and second half of the month" width="1200" height="905" loading="lazy">
-              </a>
-              <a class="shot" href="samples/meta-ads-report-sample.html" target="_blank" rel="noopener">
-                <img src="assets/report-actions.jpg" alt="Next month's actions: pause, replace, refresh creative, raise budget, monitor and test, each with the numbers behind it" width="1200" height="843" loading="lazy">
-              </a>
+            <div class="case-body">
+              <h4>Challenge</h4>
+              <p>Ads reports often stop at totals. Campaigns with different goals get judged on the same cost, a few small ads distort the rankings, and creative fatigue is noticed only after the budget is spent.</p>
+              <h4>What I did</h4>
+              <p>Built a generator that turns one Ads Manager export into a six-part report: summary, spend share, daily trends, cost per result, best and worst ads, and next month's actions. It works out costs separately for purchases, conversations and leads, compares each ad only with ads chasing the same result, and leaves out ads too small to judge. Recommendations follow set rules: pause ads that spent without results, replace ads costing more than twice the average, refresh creative when cost per result climbs while click-through falls, and raise budgets on winners by about 20% every three to four days so they don't restart Meta's learning phase.</p>
+              <h4>Sample output</h4>
+              <div class="shots">
+                <a class="shot" href="samples/meta-ads-report-sample.html" target="_blank" rel="noopener">
+                  <img src="assets/report-summary.jpg" alt="Report summary: total spend, purchase value, ROAS, and cost per purchase, conversation and lead, each compared between the first and second half of the month" width="1200" height="905" loading="lazy">
+                </a>
+                <a class="shot" href="samples/meta-ads-report-sample.html" target="_blank" rel="noopener">
+                  <img src="assets/report-actions.jpg" alt="Next month's actions: pause, replace, refresh creative, raise budget, monitor and test, each with the numbers behind it" width="1200" height="843" loading="lazy">
+                </a>
+              </div>
+              <p class="note">Generated from sample data. <a href="samples/meta-ads-report-sample.html" target="_blank" rel="noopener">Open the full interactive report</a> (in Chinese).</p>
             </div>
-            <p class="shot-note">Generated from sample data. <a href="samples/meta-ads-report-sample.html" target="_blank" rel="noopener">Open the full interactive report</a> (in Chinese).</p>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- ================= SIDE PROJECT ================= -->
+    <!-- ================= SIDE PROJECTS ================= -->
     <section id="side-project" aria-labelledby="side-title">
-      <div class="wrap">
-        <div class="section-head">
+      <div class="wrap sec">
+        <div class="sec-head">
           <h2 id="side-title">Side projects</h2>
           <p>Two things I built with AI outside my day job: a promo game concept for a retail brand, and a multi-agent system that runs my own stock research.</p>
         </div>
-
-        <article class="case">
-          <div class="case-side">
+        <div>
+          <article class="case">
             <h3>Grand Opening Grab: a claw machine that gives out vouchers</h3>
             <dl class="meta">
-              <dt>Type</dt><dd>Promo mini-game concept</dd>
-              <dt>Brand</dt><dd>Button Lane, a fictional fashion store</dd>
-              <dt>Built with</dt><dd>Claude</dd>
-              <dt>Works on</dt><dd>Phone and desktop browsers</dd>
+              <div><dt>Type</dt><dd>Promo mini-game concept</dd></div>
+              <div><dt>Brand</dt><dd>Button Lane, a fictional fashion store</dd></div>
+              <div><dt>Built with</dt><dd>Claude</dd></div>
+              <div><dt>Works on</dt><dd>Phone and desktop browsers</dd></div>
             </dl>
-          </div>
-          <div class="case-body">
-            <h4>The idea</h4>
-            <p>Players get three free tries a day to grab a button from the machine. Each colour is a different reward, from a free tote bag to an RM50 voucher, to use at the new store.</p>
-            <h4>Marketing choices built in</h4>
-            <ul class="points">
-              <li>The marketer sets the odds and stock for every prize, so the promo can't go over budget.</li>
-              <li>Sharing with a friend unlocks one extra try, which widens reach.</li>
-              <li>Anyone who wins nothing in three tries still gets a 5% voucher, so every player has a reason to visit.</li>
-              <li>Each voucher has a unique code and an expiry date, so redemptions can be matched at the till.</li>
-            </ul>
-            <a class="shot" href="demo/claw/"><img src="assets/claw-promo.jpg" alt="The Grand Opening Grab game: a purple claw machine full of colourful sewing buttons, next to the prize list" width="1200" height="854" loading="lazy"></a>
-            <p class="play"><a class="btn" href="demo/claw/">Play the demo</a></p>
-          </div>
-        </article>
+            <div class="case-body">
+              <h4>The idea</h4>
+              <p>Players get three free tries a day to grab a button from the machine. Each colour is a different reward, from a free tote bag to an RM50 voucher, to use at the new store.</p>
+              <h4>Marketing choices built in</h4>
+              <ul class="points">
+                <li>The marketer sets the odds and stock for every prize, so the promo can't go over budget.</li>
+                <li>Sharing with a friend unlocks one extra try, which widens reach.</li>
+                <li>Anyone who wins nothing in three tries still gets a 5% voucher, so every player has a reason to visit.</li>
+                <li>Each voucher has a unique code and an expiry date, so redemptions can be matched at the till.</li>
+              </ul>
+              <a class="shot" href="demo/claw/"><img src="assets/claw-promo.jpg" alt="The Grand Opening Grab game: a purple claw machine full of colourful sewing buttons, next to the prize list" width="1200" height="854" loading="lazy"></a>
+              <p class="play"><a class="btn" href="demo/claw/">Play the demo</a></p>
+            </div>
+          </article>
 
-        <article class="case">
-          <div class="case-side">
+          <article class="case">
             <h3>AI trading desk: ten agents, one human decision</h3>
             <dl class="meta">
-              <dt>Type</dt><dd>Personal multi-agent system</dd>
-              <dt>Market</dt><dd>Bursa Malaysia</dd>
-              <dt>Built with</dt><dd>Claude Code, Python</dd>
-              <dt>Runs</dt><dd>On a schedule, every trading day</dd>
+              <div><dt>Type</dt><dd>Personal multi-agent system</dd></div>
+              <div><dt>Market</dt><dd>Bursa Malaysia</dd></div>
+              <div><dt>Built with</dt><dd>Claude Code, Python</dd></div>
+              <div><dt>Runs</dt><dd>On a schedule, every trading day</dd></div>
             </dl>
-          </div>
-          <div class="case-body">
-            <h4>What it does</h4>
-            <p>Python agents each do one job: read the market, screen stocks, write trade plans, control risk, watch prices, flag company announcements and review trades. Claude acts as the manager and as an independent reviewer that checks every recommendation before it reaches me. Orders are always placed by me.</p>
-            <div class="flow" role="group" aria-label="How the system runs each trading day">
-              <div class="flow-row"><h5>08:30, before the open</h5><ol>
-                <li><b>Tide</b><span>Morning risk check. Can stop trading, never approve it</span></li>
-              </ol></div>
-              <div class="flow-row"><h5>Every hour while the market is open</h5><ol>
-                <li><b>Sentinel</b><span>Watches stops, targets and entry zones</span></li>
-              </ol></div>
-              <div class="flow-row"><h5>17:40, after the close</h5><ol>
-                <li><b>Tide</b><span>Market traffic light</span></li><li class="arr" aria-hidden="true">›</li>
-                <li><b>Seeker</b><span>Screens stocks</span></li><li class="arr" aria-hidden="true">›</li>
-                <li><b>Archer</b><span>Writes plans</span></li><li class="arr" aria-hidden="true">›</li>
-                <li><b>Warden</b><span>Approves, cuts or blocks</span></li><li class="arr" aria-hidden="true">›</li>
-                <li><b>Simulator</b><span>2,000 paths per plan</span></li><li class="arr" aria-hidden="true">›</li>
-                <li><b>Paper trades</b><span>Test the rules</span></li><li class="arr" aria-hidden="true">›</li>
-                <li><b>Echo</b><span>Flags announcements</span></li><li class="arr" aria-hidden="true">›</li>
-                <li><b>Mirror</b><span>Reviews real trades</span></li>
-              </ol></div>
-              <div class="flow-row"><h5>18:15, supervision</h5><ol>
-                <li><b>Sterling</b><span>Checks every agent</span></li><li class="arr" aria-hidden="true">›</li>
-                <li><b>Arbiter</b><span>Independent review</span></li><li class="arr" aria-hidden="true">›</li>
-                <li><b>Telegram brief</b><span>Sent to my phone</span></li><li class="arr" aria-hidden="true">›</li>
-                <li><b>Me</b><span>Decide and place orders</span></li>
-              </ol></div>
+            <div class="case-body">
+              <h4>What it does</h4>
+              <p>Python agents each do one job: read the market, screen stocks, write trade plans, control risk, watch prices, flag company announcements and review trades. Claude acts as the manager and as an independent reviewer that checks every recommendation before it reaches me. Orders are always placed by me.</p>
+              <h4>A trading day</h4>
+              <ol class="sched" aria-label="How the system runs each trading day">
+                <li><h5>08:30, before the open</h5><ol>
+                  <li><b>Tide</b><span>Morning risk check. Can stop trading, never approve it</span></li>
+                </ol></li>
+                <li><h5>Every hour while the market is open</h5><ol>
+                  <li><b>Sentinel</b><span>Watches stops, targets and entry zones</span></li>
+                </ol></li>
+                <li><h5>17:40, after the close</h5><ol>
+                  <li><b>Tide</b><span>Market traffic light</span></li>
+                  <li><b>Seeker</b><span>Screens stocks</span></li>
+                  <li><b>Archer</b><span>Writes plans</span></li>
+                  <li><b>Warden</b><span>Approves, cuts or blocks</span></li>
+                  <li><b>Simulator</b><span>2,000 paths per plan</span></li>
+                  <li><b>Paper trades</b><span>Test the rules</span></li>
+                  <li><b>Echo</b><span>Flags announcements</span></li>
+                  <li><b>Mirror</b><span>Reviews real trades</span></li>
+                </ol></li>
+                <li><h5>18:15, supervision</h5><ol>
+                  <li><b>Sterling</b><span>Checks every agent</span></li>
+                  <li><b>Arbiter</b><span>Independent review</span></li>
+                  <li><b>Telegram brief</b><span>Sent to my phone</span></li>
+                  <li class="me"><b>Me</b><span>Decide and place orders</span></li>
+                </ol></li>
+              </ol>
+              <h4>Design choices that mattered</h4>
+              <ul class="points">
+                <li>Fees go into every backtest. Once they did, the original 3–7 day idea turned out to lose money at small size, so the rules changed, and reports say plainly the edge may be close to zero.</li>
+                <li>The reviewer reads the code and runs tests, not just descriptions. It caught a bug that would have silenced exchange-query alerts, and a sizing rule that approved trades too small to cover fees.</li>
+                <li>Failures are isolated. If a nice-to-have input breaks, I lose a hint, never a stop-loss alert. Checked facts are sent as they are, with the reviewer's notes attached, instead of being rewritten by the model.</li>
+                <li>Paper trading comes before conclusions: nothing is judged before 30 paper trades or 20 real ones.</li>
+              </ul>
+              <h4>Results</h4>
+              <ul class="results">
+                <li><strong>1 week</strong><span>to build, through conversation with Claude</span></li>
+                <li><strong>10–15 min</strong><span>of my time each day</span></li>
+                <li><strong>4</strong><span>scheduled jobs every trading day</span></li>
+              </ul>
+              <p class="note">Why it's here: it's the same pattern a marketing team needs for reporting and alerts. Scheduled data pulls, rules with guardrails, a review step before anything goes out, and a short daily brief. A personal learning project; no stock picks or returns are shown, and nothing here is investment advice.</p>
             </div>
-            <h4>Design choices that mattered</h4>
-            <ul class="points">
-              <li>Fees go into every backtest. Once they did, the original 3–7 day idea turned out to lose money at small size, so the rules changed, and reports say plainly the edge may be close to zero.</li>
-              <li>The reviewer reads the code and runs tests, not just descriptions. It caught a bug that would have silenced exchange-query alerts, and a sizing rule that approved trades too small to cover fees.</li>
-              <li>Failures are isolated. If a nice-to-have input breaks, I lose a hint, never a stop-loss alert. Checked facts are sent as they are, with the reviewer's notes attached, instead of being rewritten by the model.</li>
-              <li>Paper trading comes before conclusions: nothing is judged before 30 paper trades or 20 real ones.</li>
-            </ul>
-            <h4>Results</h4>
-            <ul class="results">
-              <li><strong>1 week</strong><span>to build, through conversation with Claude</span></li>
-              <li><strong>10–15 min</strong><span>of my time each day</span></li>
-              <li><strong>4</strong><span>scheduled jobs every trading day</span></li>
-            </ul>
-            <p class="shot-note">Why it's here: it's the same pattern a marketing team needs for reporting and alerts. Scheduled data pulls, rules with guardrails, a review step before anything goes out, and a short daily brief. A personal learning project; no stock picks or returns are shown, and nothing here is investment advice.</p>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- ================= EXPERIENCE ================= -->
     <section id="experience" aria-labelledby="experience-title">
-      <div class="wrap">
-        <div class="section-head">
+      <div class="wrap sec">
+        <div class="sec-head">
           <h2 id="experience-title">Experience</h2>
           <p>Roles in Malaysia, most recent first.</p>
         </div>
-
-        <article class="job">
-          <div>
-            <p class="job-org">TWO L</p>
-            <p class="job-when">Sep 2026 – Nov 2026</p>
-            <p class="job-about">Malaysian fashion retail brand</p>
-          </div>
-          <div class="role">
-            <h3>Online Marketing Assistant Manager</h3>
-            <ul>
-              <li>Planned and managed paid social campaigns for store promotions, branch launches and franchise recruitment.</li>
-              <li>Oversaw social media content planning and publishing.</li>
-              <li>Analysed campaign, channel and store data and reported to management with recommendations.</li>
-              <li>Built an AI workflow that produces the monthly social media and Meta Ads reports, cutting the work from three days to 30 minutes.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="job">
-          <div>
-            <p class="job-org">Mudah.my Sdn Bhd</p>
-            <p class="job-when">Feb 2021 – Aug 2026</p>
-            <p class="job-about">One of Malaysia's largest online marketplaces</p>
-          </div>
-          <div>
-            <div class="role">
-              <h3>Marketing Specialist, Auto Market</h3>
-              <p class="dates">Jan 2024 – Aug 2026</p>
-              <ul>
-                <li>Grew the automotive category through content, campaign and partnership work.</li>
-                <li>Implemented GA4 and Google Tag Manager frameworks to improve tracking accuracy.</li>
-                <li>Turned website and campaign data into insights and optimisation recommendations.</li>
-                <li>Used generative AI to speed up analysis, draft reports, and produce ad copy variations and keyword ideas.</li>
-                <li>Coordinated sales, marketing, product and BI stakeholders on campaign plans and priorities.</li>
-              </ul>
+        <ol class="jobs">
+          <li class="job">
+            <div>
+              <p class="job-org">TWO L</p>
+              <p class="job-when">Sep 2026 – Nov 2026</p>
+              <p class="job-about">Malaysian fashion retail brand</p>
             </div>
             <div class="role">
-              <h3>Sales Operations</h3>
-              <p class="dates">Jan 2022 – Dec 2023</p>
+              <h3>Online Marketing Assistant Manager</h3>
               <ul>
-                <li>Reviewed sales orders and workflows for accuracy and compliance before execution.</li>
-                <li>Produced regular revenue reports for management.</li>
-                <li>Prepared client proposals and designed advertising packages for the sales team.</li>
-                <li>Organised client-facing roadshows.</li>
+                <li>Planned and managed paid social campaigns for store promotions, branch launches and franchise recruitment.</li>
+                <li>Oversaw social media content planning and publishing.</li>
+                <li>Analysed campaign, channel and store data and reported to management with recommendations.</li>
+                <li>Built an AI workflow that produces the monthly social media and Meta Ads reports, cutting the work from three days to 30 minutes.</li>
               </ul>
+            </div>
+          </li>
+
+          <li class="job">
+            <div>
+              <p class="job-org">Mudah.my Sdn Bhd</p>
+              <p class="job-when">Feb 2021 – Aug 2026</p>
+              <p class="job-about">One of Malaysia's largest online marketplaces</p>
+            </div>
+            <div>
+              <div class="role">
+                <h3>Marketing Specialist, Auto Market</h3>
+                <p class="dates">Jan 2024 – Aug 2026</p>
+                <ul>
+                  <li>Grew the automotive category through content, campaign and partnership work.</li>
+                  <li>Implemented GA4 and Google Tag Manager frameworks to improve tracking accuracy.</li>
+                  <li>Turned website and campaign data into insights and optimisation recommendations.</li>
+                  <li>Used generative AI to speed up analysis, draft reports, and produce ad copy variations and keyword ideas.</li>
+                  <li>Coordinated sales, marketing, product and BI stakeholders on campaign plans and priorities.</li>
+                </ul>
+              </div>
+              <div class="role">
+                <h3>Sales Operations</h3>
+                <p class="dates">Jan 2022 – Dec 2023</p>
+                <ul>
+                  <li>Reviewed sales orders and workflows for accuracy and compliance before execution.</li>
+                  <li>Produced regular revenue reports for management.</li>
+                  <li>Prepared client proposals and designed advertising packages for the sales team.</li>
+                  <li>Organised client-facing roadshows.</li>
+                </ul>
+              </div>
+              <div class="role">
+                <h3>Campaign Specialist, Ads Operation</h3>
+                <p class="dates">Feb 2021 – Dec 2021</p>
+                <ul>
+                  <li>Managed direct, internal and programmatic campaigns against KPIs.</li>
+                  <li>Optimised inventory forecasting and campaign pacing to maximise ad revenue.</li>
+                  <li>Resolved web and app ad delivery issues and maintained Salesforce reporting.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="job">
+            <div>
+              <p class="job-org">C.I.S Network Sdn Bhd</p>
+              <p class="job-when">Oct 2018 – Jan 2021</p>
             </div>
             <div class="role">
-              <h3>Campaign Specialist, Ads Operation</h3>
-              <p class="dates">Feb 2021 – Dec 2021</p>
+              <h3>Senior Executive, Marcom Digital Marketing</h3>
               <ul>
-                <li>Managed direct, internal and programmatic campaigns against KPIs.</li>
-                <li>Optimised inventory forecasting and campaign pacing to maximise ad revenue.</li>
-                <li>Resolved web and app ad delivery issues and maintained Salesforce reporting.</li>
+                <li>Ran Google Ads, Meta Ads and social media campaigns, including targeting, keyword and optimisation strategy.</li>
+                <li>Managed campaign budgets, performance monitoring and reporting.</li>
+                <li>Supported partnerships, sponsorships and integrated marketing initiatives.</li>
               </ul>
             </div>
-          </div>
-        </article>
+          </li>
 
-        <article class="job">
-          <div>
-            <p class="job-org">C.I.S Network Sdn Bhd</p>
-            <p class="job-when">Oct 2018 – Jan 2021</p>
-          </div>
-          <div class="role">
-            <h3>Senior Executive, Marcom Digital Marketing</h3>
-            <ul>
-              <li>Ran Google Ads, Meta Ads and social media campaigns, including targeting, keyword and optimisation strategy.</li>
-              <li>Managed campaign budgets, performance monitoring and reporting.</li>
-              <li>Supported partnerships, sponsorships and integrated marketing initiatives.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="job">
-          <div>
-            <p class="job-org">Webnatics Sdn Bhd</p>
-            <p class="job-when">Aug 2017 – Oct 2018</p>
-          </div>
-          <div class="role">
-            <h3>Business Executive</h3>
-            <ul>
-              <li>Acquired and managed client accounts across multiple industries.</li>
-              <li>Advised clients on SEM, SEO, social advertising and web solutions.</li>
-              <li>Prepared digital marketing proposals to win new customers.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="job">
-          <div>
-            <p class="job-org">Caring Pharmacy</p>
-            <p class="job-when">Feb 2016 – Jul 2017</p>
-            <p class="job-about">Pharmacy retail chain, Petaling Jaya</p>
-          </div>
-          <div>
-            <div class="role">
-              <h3>Marketing Executive</h3>
-              <p class="dates">Jun 2016 – Jul 2017</p>
-              <ul>
-                <li>Led Members' Day (CARiNG Thank You Day) as project leader, and supported roadshows and the customer relationship programme.</li>
-                <li>Ran three direct mailer campaigns between 2016 and 2017.</li>
-                <li>Worked with a digital marketing agency on online campaigns, and ran location-based advertising on Waze.</li>
-                <li>Wrote Facebook posts and newsletter content.</li>
-                <li>Improved the membership system interface and resolved loyalty point disputes.</li>
-              </ul>
+          <li class="job">
+            <div>
+              <p class="job-org">Webnatics Sdn Bhd</p>
+              <p class="job-when">Aug 2017 – Oct 2018</p>
             </div>
             <div class="role">
-              <h3>Marketing Intern</h3>
-              <p class="dates">Feb 2016 – May 2016</p>
+              <h3>Business Executive</h3>
               <ul>
-                <li>Supported roadshows, the customer relationship programme and Members' Day.</li>
-                <li>Wrote Facebook posts and newsletter content.</li>
+                <li>Acquired and managed client accounts across multiple industries.</li>
+                <li>Advised clients on SEM, SEO, social advertising and web solutions.</li>
+                <li>Prepared digital marketing proposals to win new customers.</li>
               </ul>
             </div>
-          </div>
-        </article>
+          </li>
 
-        <article class="job">
-          <div>
-            <p class="job-org">Universiti Malaysia Sarawak</p>
-            <p class="job-when">2012 – 2016</p>
-          </div>
-          <div class="role">
-            <h3>Bachelor of Business Administration (Hons), Marketing</h3>
-          </div>
-        </article>
+          <li class="job">
+            <div>
+              <p class="job-org">Caring Pharmacy</p>
+              <p class="job-when">Feb 2016 – Jul 2017</p>
+              <p class="job-about">Pharmacy retail chain, Petaling Jaya</p>
+            </div>
+            <div>
+              <div class="role">
+                <h3>Marketing Executive</h3>
+                <p class="dates">Jun 2016 – Jul 2017</p>
+                <ul>
+                  <li>Led Members' Day (CARiNG Thank You Day) as project leader, and supported roadshows and the customer relationship programme.</li>
+                  <li>Ran three direct mailer campaigns between 2016 and 2017.</li>
+                  <li>Worked with a digital marketing agency on online campaigns, and ran location-based advertising on Waze.</li>
+                  <li>Wrote Facebook posts and newsletter content.</li>
+                  <li>Improved the membership system interface and resolved loyalty point disputes.</li>
+                </ul>
+              </div>
+              <div class="role">
+                <h3>Marketing Intern</h3>
+                <p class="dates">Feb 2016 – May 2016</p>
+                <ul>
+                  <li>Supported roadshows, the customer relationship programme and Members' Day.</li>
+                  <li>Wrote Facebook posts and newsletter content.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="job">
+            <div>
+              <p class="job-org">Universiti Malaysia Sarawak</p>
+              <p class="job-when">2012 – 2016</p>
+            </div>
+            <div class="role">
+              <h3>Bachelor of Business Administration (Hons), Marketing</h3>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
