@@ -227,6 +227,16 @@
     .contact h2 { font-size: clamp(2rem, 6.4vw, 3.5rem); max-width: 16ch; margin-bottom: 20px; text-wrap: balance; }
     .contact p { color: var(--muted); max-width: 34em; margin: 0 0 28px; }
 
+    .socials { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--rule); }
+    .contact .socials p { margin: 0 0 12px; }
+    .contact .socials b { color: var(--ink); font-weight: 600; }
+    .social-list, .foot-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .social-list a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 0.9375rem; font-weight: 500; }
+    .social-list a:hover { border-color: var(--accent); color: var(--accent); }
+    .foot-social { flex-basis: 100%; }
+    .foot-list { gap: 4px 16px; }
+    .foot-list a { color: var(--muted); text-decoration: none; }
+    .foot-list a:hover { color: var(--ink); text-decoration: underline; }
     footer { border-top: 1px solid var(--rule); padding: 24px 0 32px; color: var(--muted); font-size: 0.875rem; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
@@ -682,6 +692,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
           Message me on LinkedIn
         </a>
+        <div class="socials">
+          <p>I also post about AI as <b>Lips AI-deas</b>:</p>
+          <ul class="social-list"><li><a href="https://www.youtube.com/@Lips.AI-deas" target="_blank" rel="noopener" data-platform="youtube">YouTube</a></li><li><a href="https://www.tiktok.com/@lips.aideas" target="_blank" rel="noopener" data-platform="tiktok">TikTok</a></li><li><a href="https://www.instagram.com/lips.aideas/" target="_blank" rel="noopener" data-platform="instagram">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61596910015664" target="_blank" rel="noopener" data-platform="facebook">Facebook</a></li><li><a href="https://www.rednote.com/user/profile/6af2ea5d0000000013021776" target="_blank" rel="noopener" data-platform="rednote">RedNote</a></li></ul>
+        </div>
       </div>
     </section>
   </main>
@@ -690,6 +704,7 @@
     <div class="wrap">
       <span>&copy; 2026 Tan Hiok Lip (Lips)</span>
       <span>Kuala Lumpur, Malaysia</span>
+      <nav class="foot-social" aria-label="Lips AI-deas on social media"><ul class="foot-list"><li><a href="https://www.youtube.com/@Lips.AI-deas" target="_blank" rel="noopener" data-platform="youtube">YouTube</a></li><li><a href="https://www.tiktok.com/@lips.aideas" target="_blank" rel="noopener" data-platform="tiktok">TikTok</a></li><li><a href="https://www.instagram.com/lips.aideas/" target="_blank" rel="noopener" data-platform="instagram">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61596910015664" target="_blank" rel="noopener" data-platform="facebook">Facebook</a></li><li><a href="https://www.rednote.com/user/profile/6af2ea5d0000000013021776" target="_blank" rel="noopener" data-platform="rednote">RedNote</a></li></ul></nav>
     </div>
   </footer>
   <script>
@@ -701,6 +716,7 @@
         var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
         var h = a.getAttribute('href');
         if (h.indexOf('linkedin.com') > -1) send('linkedin_click', { link_location: where(a) });
+        else if (a.dataset.platform) send('social_click', { platform: a.dataset.platform, link_location: a.closest('footer') ? 'footer' : where(a) });
         else if (h.indexOf('demo/claw') === 0) send('open_claw_demo', { link_location: where(a) });
         else if (h.indexOf('samples/') === 0) send('open_sample_report', { link_location: where(a) });
       });
